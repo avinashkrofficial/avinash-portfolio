@@ -8,11 +8,14 @@ import {
   FaDownload
 } from "react-icons/fa";
 
+import profileImage from "../assets/profile.webp";
+
 function Hero() {
   return (
     <section className="hero-section" id="home">
       <div className="hero-container">
 
+        {/* Hero Content */}
         <motion.div
           className="hero-content"
           initial={{ opacity: 0, x: -35 }}
@@ -75,7 +78,7 @@ function Hero() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/avinash-kumar-453a47214/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -85,6 +88,7 @@ function Hero() {
           </div>
         </motion.div>
 
+        {/* Hero Profile and Floating Cards */}
         <motion.div
           className="hero-visual"
           initial={{ opacity: 0, scale: 0.8 }}
@@ -94,34 +98,67 @@ function Hero() {
           <div className="hero-glow"></div>
 
           <div className="hero-profile">
-            <span>AK</span>
+            <img
+              src={profileImage}
+              alt="Avinash Kumar - Data Analyst"
+              className="hero-profile-image"
+            />
           </div>
 
-          <div className="floating-card card-one">
+          {/* Data Analytics Card */}
+          <motion.div
+            className="floating-card card-one"
+            animate={{ y: [0, -12, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >
             <span>📊</span>
             <div>
               <strong>Data Analytics</strong>
               <small>Insights & Strategy</small>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="floating-card card-two">
+          {/* SQL + Python Card */}
+          <motion.div
+            className="floating-card card-two"
+            animate={{ y: [0, 14, 0] }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.5
+            }}
+          >
             <span>💻</span>
             <div>
               <strong>SQL + Python</strong>
               <small>Analytics & Automation</small>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="floating-card card-three">
+          {/* Business Impact Card */}
+          <motion.div
+            className="floating-card card-three"
+            animate={{ x: [0, -10, 0],y: [0, -10, 0] }}
+            transition={{
+              duration: 4.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1
+            }}
+          >
             <span>📈</span>
             <div>
               <strong>Business Impact</strong>
               <small>P&L & Financial Analysis</small>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
+        </motion.div>
       </div>
 
       <a href="#about" className="scroll-indicator">
