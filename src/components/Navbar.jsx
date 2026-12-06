@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
+import profileImage from "../assets/profile.webp";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,7 +20,11 @@ function Navbar() {
       <div className="nav-container">
 
         <a href="#home" className="nav-logo">
-          AK<span>.</span>
+          <img
+            src={profileImage}
+            alt="Avinash Kumar"
+            className="nav-profile-image"
+          />
         </a>
 
         <button
